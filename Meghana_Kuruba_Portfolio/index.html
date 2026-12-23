@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Meghana Kuruba, Data Science graduate with experience in software and web application development.">
+  <title>Meghana Kuruba | Software Developer Portfolio</title>
+  <style>
+    :root {
+      --bg: #0b1220; --panel: #111c2e; --panel2: #15233a; --text: #edf3ff;
+      --muted: #a9b8cf; --accent: #69a7ff; --accent2: #9bc5ff;
+      --line: rgba(190, 211, 242, .15); --shadow: 0 18px 45px rgba(0,0,0,.22);
+    }
+    * { box-sizing: border-box; scroll-behavior: smooth; }
+    body { margin: 0; font-family: Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif; color: var(--text); background: radial-gradient(circle at 80% 0%, #162b4a 0, transparent 34%), var(--bg); line-height: 1.65; }
+    a { color: var(--accent2); text-decoration: none; }
+    a:hover { color: white; }
+    .wrap { width: min(1100px, calc(100% - 40px)); margin: auto; }
+    header { position: sticky; top: 0; z-index: 10; background: rgba(11,18,32,.88); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    nav { min-height: 72px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
+    .brand { color: white; font-weight: 800; letter-spacing: .3px; font-size: 1.08rem; }
+    .brand span { color: var(--accent); }
+    .navlinks { display: flex; flex-wrap: wrap; gap: 22px; font-size: .92rem; }
+    .navlinks a { color: var(--muted); }
+    .navlinks a:hover { color: white; }
+    .hero { padding: 100px 0 86px; display: grid; grid-template-columns: 1.5fr .8fr; gap: 50px; align-items: center; }
+    .eyebrow { color: var(--accent2); font-size: .82rem; font-weight: 750; letter-spacing: 2px; text-transform: uppercase; }
+    h1 { font-size: clamp(2.7rem, 7vw, 5rem); line-height: 1.06; letter-spacing: -2px; margin: 14px 0 18px; }
+    h1 span { color: var(--accent); }
+    .hero p { max-width: 660px; color: var(--muted); font-size: 1.08rem; }
+    .actions { display: flex; flex-wrap: wrap; gap: 13px; margin-top: 28px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; padding: 11px 18px; border-radius: 10px; border: 1px solid var(--line); font-weight: 700; color: var(--text); }
+    .btn.primary { background: var(--accent); color: #071326; border-color: var(--accent); }
+    .btn:hover { transform: translateY(-2px); transition: .2s; }
+    .hero-card, .card { background: linear-gradient(145deg, rgba(21,35,58,.96), rgba(17,28,46,.96)); border: 1px solid var(--line); border-radius: 18px; box-shadow: var(--shadow); }
+    .hero-card { padding: 28px; }
+    .initials { width: 76px; height: 76px; display: grid; place-items: center; border-radius: 22px; color: #071326; font-size: 1.65rem; font-weight: 850; background: linear-gradient(135deg, #9bc5ff, #4d91f0); margin-bottom: 22px; }
+    .hero-card h2 { margin: 0 0 5px; font-size: 1.25rem; }
+    .hero-card p { margin: 0; font-size: .95rem; }
+    .quick { display: grid; gap: 12px; margin-top: 22px; color: var(--muted); font-size: .92rem; }
+    section { padding: 58px 0; }
+    .section-head { margin-bottom: 26px; }
+    .section-head .eyebrow { margin-bottom: 5px; }
+    h2.section-title { font-size: clamp(1.8rem, 4vw, 2.35rem); margin: 0; letter-spacing: -.7px; }
+    .intro { color: var(--muted); max-width: 760px; margin: 10px 0 0; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 18px; }
+    .card { padding: 24px; }
+    .card h3 { margin: 0 0 7px; font-size: 1.16rem; }
+    .card p { color: var(--muted); margin: 8px 0; }
+    .meta { color: var(--accent2); font-size: .88rem; font-weight: 650; }
+    ul { color: var(--muted); padding-left: 20px; margin: 13px 0 0; }
+    li { margin: 7px 0; }
+    .chips { display: flex; flex-wrap: wrap; gap: 9px; margin-top: 14px; }
+    .chip { border: 1px solid var(--line); background: rgba(105,167,255,.08); padding: 6px 11px; border-radius: 999px; color: #d6e6ff; font-size: .88rem; }
+    .skill-group { margin-bottom: 18px; }
+    .skill-group:last-child { margin-bottom: 0; }
+    .skill-group strong { display: block; margin-bottom: 8px; }
+    .timeline { border-left: 2px solid rgba(105,167,255,.45); padding-left: 22px; margin-left: 8px; }
+    .timeline .card { position: relative; }
+    .timeline .card:before { content: ""; position: absolute; width: 11px; height: 11px; border-radius: 50%; background: var(--accent); left: -29px; top: 29px; box-shadow: 0 0 0 5px var(--bg); }
+    .edu { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: start; }
+    .score { color: var(--accent2); font-weight: 750; white-space: nowrap; }
+    .contact-card { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 22px; }
+    footer { border-top: 1px solid var(--line); padding: 24px 0; color: var(--muted); font-size: .88rem; text-align: center; }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; padding: 70px 0 55px; gap: 28px; }
+      nav { align-items: flex-start; padding: 17px 0; flex-direction: column; gap: 10px; }
+      .navlinks { gap: 14px; font-size: .86rem; }
+      .grid { grid-template-columns: 1fr; }
+      section { padding: 43px 0; }
+    }
+  </style>
+</head>
+<body>
+<header>
+  <nav class="wrap">
+    <a class="brand" href="#home">MEGHANA<span>.</span></a>
+    <div class="navlinks" aria-label="Main navigation">
+      <a href="#about">About</a><a href="#skills">Skills</a><a href="#experience">Experience</a>
+      <a href="#projects">Projects</a><a href="#education">Education</a><a href="#contact">Contact</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <div class="wrap hero" id="home">
+    <div>
+      <div class="eyebrow">Software Developer · Data Science Graduate</div>
+      <h1>Hi, I'm <span>Meghana</span> Kuruba.</h1>
+      <p>Data Science graduate with hands-on experience in software and web application development through academic projects and internship experience. Strong problem-solving abilities with a foundation in building responsive, scalable, and maintainable applications.</p>
+      <div class="actions">
+        <a class="btn primary" href="#projects">Explore Projects</a>
+        <a class="btn" href="mailto:k.meghana090@gmail.com">Contact Me</a>
+      </div>
+    </div>
+    <aside class="hero-card">
+      <div class="initials">MK</div>
+      <h2>Meghana Kuruba</h2>
+      <p>Full Stack Development · Software Engineering</p>
+      <div class="quick">
+        <div>📍 Hindupur, Andhra Pradesh</div>
+        <div>☎ <a href="tel:+916305094337">+91 6305094337</a></div>
+        <div>✉ <a href="mailto:k.meghana090@gmail.com">k.meghana090@gmail.com</a></div>
+        <div>⌘ <a href="https://www.linkedin.com/in/meghana-kuruba-399936349/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/Meghana630509" target="_blank" rel="noopener">GitHub</a></div>
+      </div>
+    </aside>
+  </div>
+
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">Introduction</div><h2 class="section-title">About Me</h2></div>
+      <div class="card">
+        <p>I'm a B.Tech CSE (Data Science) graduate from Annamacharya Institute of Technology and Sciences, Tirupati. My experience includes academic web application projects and an internship where I gained practical exposure to website development using AI-assisted development tools.</p>
+        <p>I enjoy solving problems, learning development tools, and contributing to applications that are useful, responsive, and maintainable.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">What I Work With</div><h2 class="section-title">Technical Skills</h2></div>
+      <div class="grid">
+        <div class="card">
+          <div class="skill-group"><strong>Programming Languages</strong><div class="chips"><span class="chip">Java</span><span class="chip">Python</span></div></div>
+          <div class="skill-group"><strong>Frontend Development</strong><div class="chips"><span class="chip">HTML</span><span class="chip">CSS</span><span class="chip">JavaScript</span><span class="chip">Responsive Web Design</span></div></div>
+          <div class="skill-group"><strong>Backend Development</strong><div class="chips"><span class="chip">Python</span><span class="chip">Java</span><span class="chip">REST API Integration</span></div></div>
+          <div class="skill-group"><strong>Database Management</strong><div class="chips"><span class="chip">RDBMS</span><span class="chip">SQL</span></div></div>
+        </div>
+        <div class="card">
+          <div class="skill-group"><strong>Development Tools</strong><div class="chips"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">VS Code</span><span class="chip">Android Studio</span><span class="chip">Jupyter Notebook</span></div></div>
+          <div class="skill-group"><strong>Core Concepts</strong><div class="chips"><span class="chip">OOP</span><span class="chip">DSA</span><span class="chip">DBMS</span><span class="chip">SDLC</span></div></div>
+          <div class="skill-group"><strong>Other Skills</strong><div class="chips"><span class="chip">Debugging</span><span class="chip">Troubleshooting</span><span class="chip">Code Optimization</span><span class="chip">API Integration</span><span class="chip">Problem-Solving</span><span class="chip">Testing</span></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">Professional Journey</div><h2 class="section-title">Experience</h2></div>
+      <div class="timeline">
+        <article class="card">
+          <h3>Intern · Algoframe Pvt. Ltd.</h3>
+          <div class="meta">Bengaluru, Karnataka · May 2026 – August 2026</div>
+          <ul>
+            <li>Gained practical exposure to website development using AI-assisted development tools.</li>
+            <li>Worked with Kotlin and Android Studio, gaining familiarity with Android application development.</li>
+            <li>Utilized Anthropic Claude AI and AI agents to assist with website development tasks.</li>
+            <li>Explored application development workflows, debugging, and development tools.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">Selected Work</div><h2 class="section-title">Projects</h2><p class="intro">Academic projects demonstrating application development, database work, API integration, and analytical problem-solving.</p></div>
+      <div class="grid">
+        <article class="card">
+          <div class="meta">December 2025 – April 2026</div>
+          <h3>Predictive Intelligence for Multi-Organ Transplantation using ML</h3>
+          <div class="chips"><span class="chip">Python</span><span class="chip">Django</span><span class="chip">MySQL</span></div>
+          <ul>
+            <li>Developed a web-based healthcare application to support donor-recipient matching and multi-organ transplantation analysis.</li>
+            <li>Worked on backend development, data processing, and database operations using Python, Django, and MySQL.</li>
+            <li>Performed data preprocessing, validation, and analysis to improve data quality and application functionality.</li>
+            <li>Integrated predictive models to analyze donor-recipient compatibility and generate insights.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <div class="meta">March 2025 – May 2025</div>
+          <h3>Smart Tourism App</h3>
+          <div class="chips"><span class="chip">React.js</span><span class="chip">Java</span><span class="chip">MySQL</span><span class="chip">Google Maps API</span></div>
+          <ul>
+            <li>Developed a tourism guide application to help users explore tourist attractions, hotels, and nearby services.</li>
+            <li>Built frontend components using React.js to provide an interactive user experience.</li>
+            <li>Used Java and MySQL for application logic and database management.</li>
+            <li>Integrated Google Maps API to support location-based navigation and tourism services.</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">Academic Background</div><h2 class="section-title">Education</h2></div>
+      <div class="grid">
+        <article class="card">
+          <div class="edu"><div><h3>B.Tech · CSE (Data Science)</h3><p>Annamacharya Institute of Technology and Sciences, Tirupati</p><div class="meta">2022 – 2026</div></div><div class="score">CGPA: 9.03</div></div>
+        </article>
+        <article class="card">
+          <div class="edu"><div><h3>Intermediate</h3><p>Deeksha Junior College</p><div class="meta">2020 – 2022</div></div><div class="score">93%</div></div>
+        </article>
+        <article class="card">
+          <div class="edu"><div><h3>SSC</h3><p>S V R High School</p><div class="meta">2019 – 2020</div></div><div class="score">95%</div></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="certifications">
+    <div class="wrap">
+      <div class="section-head"><div class="eyebrow">Learning & Development</div><h2 class="section-title">Certifications</h2></div>
+      <div class="card">
+        <div class="chips">
+          <span class="chip">Data Science</span>
+          <span class="chip">Data Analytics using Python</span>
+          <span class="chip">Anthropic Claude AI</span>
+          <span class="chip">ServiceNow Certified System Administrator (CSA)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="wrap">
+      <div class="card contact-card">
+        <div><div class="eyebrow">Get in Touch</div><h2 class="section-title">Let's Connect</h2><p class="intro">Interested in discussing software development opportunities or collaborating on a project? Feel free to reach out.</p></div>
+        <div class="actions">
+          <a class="btn primary" href="mailto:k.meghana090@gmail.com">Email Me</a>
+          <a class="btn" href="https://www.linkedin.com/in/meghana-kuruba-399936349/" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn" href="https://github.com/Meghana630509" target="_blank" rel="noopener">GitHub</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap">© 2026 Meghana Kuruba · Portfolio</div></footer>
+</body>
+</html>
